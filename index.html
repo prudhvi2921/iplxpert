@@ -4,12 +4,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IPL XPERT: Playing XI predictor</title>
 <meta name="claude:search" content="IPL Playing XI picker for 2027 squads. Choose two teams and a pitch type, rule players out and get a balanced XI with at most four overseas players, shown on a dark cricket field. Ratings are editable estimates.">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:border-box}
-body{margin:0;color:#f3f4ff;font:15px Barlow,sans-serif;background:radial-gradient(600px 380px at 0 0,#6d3ff055,transparent),radial-gradient(600px 380px at 100% 0,#19e6a033,transparent),#070a18}
+body{margin:0;color:#f3f4ff;font:15px Inter,sans-serif;background:radial-gradient(600px 380px at 0 0,#6d3ff055,transparent),radial-gradient(600px 380px at 100% 0,#19e6a033,transparent),#070a18}
 main{max-width:1100px;margin:auto;padding:16px}
-h1,h2{font-family:'Barlow Condensed',sans-serif;margin:8px 0;text-transform:uppercase}
+h1,h2{font-family:Sora,sans-serif;margin:8px 0;text-transform:uppercase}
 h1{font-size:clamp(52px,12vw,92px);line-height:1;text-align:center;background:linear-gradient(90deg,#fff,#5dff9b,#e8c468);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{font-size:28px;border-left:6px solid var(--c);padding-left:10px}p{color:#aab0d6}main>p{text-align:center;max-width:680px;margin:8px auto}
 .bar,.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
@@ -21,7 +21,7 @@ input[type=range]{padding:0;border:0;background:none}:focus-visible{outline:2px 
 .field{background:radial-gradient(ellipse 9% 22%,#d5b77c 98%,transparent),repeating-linear-gradient(0deg,#146c47 0 36px,#11603f 36px 72px);border:3px solid #ffffffb3;border-radius:110px;padding:30px 6px;box-shadow:0 0 40px #19e6a026,inset 0 0 60px #0008}
 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
 .p{width:92px;text-align:center;font-size:12px;font-weight:600;line-height:1.15;animation:in .5s backwards;transition:transform .2s}.p:hover{transform:translateY(-5px)}
-.ring{width:50px;height:50px;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#0b1026 58%,transparent 60%),conic-gradient(var(--c) calc(var(--v)*1%),#ffffff30 0);font:700 21px 'Barlow Condensed'}
+.ring{width:50px;height:50px;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#0b1026 58%,transparent 60%),conic-gradient(var(--c) calc(var(--v)*1%),#ffffff30 0);font:700 21px Sora}
 .p span{display:block;background:#070a18d9;border-radius:6px;padding:3px}.p small{display:block;color:#5dff9b;font-weight:400}
 @keyframes in{from{transform:translateY(14px) scale(.7);opacity:0}}@media(prefers-reduced-motion:reduce){.p{animation:none}}
 summary{cursor:pointer;background:#ffffff12;border-radius:10px;padding:10px;font-weight:600}
@@ -36,7 +36,7 @@ header{text-align:center;padding:56px 16px;max-width:760px;margin:auto}
 .btn{display:inline-block;background:linear-gradient(90deg,#5dff9b,#e8c468);color:#070a18;font-weight:600;padding:12px 24px;border-radius:30px;text-decoration:none}
 .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 .c{background:#ffffff0d;border:1px solid #ffffff1f;border-top:3px solid var(--c);border-radius:16px;padding:14px;color:inherit;font:inherit;text-align:left}
-button.c{cursor:pointer}.c b{display:block;font:700 26px 'Barlow Condensed'}main h2{margin-top:36px}footer{text-align:center;padding:30px 16px;color:#aab0d6;border-top:1px solid #ffffff1f}
+button.c{cursor:pointer}.c b{display:block;font:700 26px Sora}main h2{margin-top:36px}footer{text-align:center;padding:30px 16px;color:#aab0d6;border-top:1px solid #ffffff1f}
 
 header{position:relative;overflow:hidden}
 header::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff1f 50%,transparent 65%);transform:translateX(-100%);animation:sweep 5s infinite;pointer-events:none}
@@ -46,10 +46,24 @@ header h1{animation:rise .8s backwards}header p{animation:rise .8s .2s backwards
 .c{transition:transform .25s,box-shadow .25s}.c:hover{transform:translateY(-6px);box-shadow:0 10px 30px #0008}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}.rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header::after,header *{animation:none!important}.rv{opacity:1;transform:none;transition:none}}
+
+body{background:radial-gradient(700px 420px at 85% 8%,#3b2a7a44,transparent),radial-gradient(700px 420px at 0 40%,#0e5c4433,transparent),#05070f}
+nav{margin:10px auto 0;max-width:1100px;width:calc(100% - 20px);top:calc(env(safe-area-inset-top,0px) + 8px);border:1px solid #ffffff1f;border-radius:18px;background:#0b1020cc;backdrop-filter:blur(14px)}
+nav a.on{color:#b6ff3b;border-bottom:2px solid #b6ff3b}
+header{max-width:1100px;margin:14px auto;padding:80px 24px;border-radius:28px;text-align:left;border:1px solid #ffffff14;background:radial-gradient(circle at 12% 0,#fff5 0,transparent 18%),radial-gradient(circle at 88% 0,#fff5 0,transparent 18%),radial-gradient(ellipse 80% 45% at 50% 105%,#1d8a55,#0c3b2c 55%,transparent 72%),linear-gradient(#0a1230,#05070f)}
+header h1{text-align:left;font-size:clamp(34px,7.5vw,76px);max-width:800px;background:none;color:#fff}header h1 em{font-style:normal;color:#b6ff3b}header p{max-width:520px}
+.tag{font-size:12px;letter-spacing:3px;color:#e8c468}.btn{margin:4px 8px 4px 0}.alt{background:none;border:1px solid #ffffff55;color:#fff;animation:none!important}
+.nums{display:flex;flex-wrap:wrap;gap:32px;margin-top:32px}.nums b{display:block;font:800 34px Sora}
+h1,h2{letter-spacing:-.5px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;text-align:center;margin-top:14px}.vs>b{font:800 26px Sora;color:#e8c468}
+.pitches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.pitches button{padding:14px 6px;border-radius:14px;border:1px solid #ffffff22;background:#121833;color:#fff;font:600 14px Inter;cursor:pointer}.pitches button.on{border-color:#b6ff3b;background:#b6ff3b1f}
+.strip{width:90px;height:150px;margin:auto;border-radius:8px;border:2px solid #fff8;transition:background .6s}
+.m{display:grid;grid-template-columns:52px 1fr 90px 1fr 52px;gap:8px;align-items:center;margin:8px 0;font-size:13px;text-align:center}.bg{height:8px;background:#ffffff14;border-radius:8px;overflow:hidden;display:flex}.bg i{background:#b6ff3b;transition:width .6s}.l{justify-content:flex-end}
+.p{cursor:pointer}dialog{max-width:min(520px,92vw);background:#0d1328;color:#fff;border:1px solid #ffffff2b;border-radius:20px;padding:22px}dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
 </style>
-<nav><b>🏏 IPL XPERT</b><span><a href="#predictor">Predictor</a><a href="#teams">Teams</a><a href="#stadiums">Stadiums</a><a href="#how">How it works</a></span></nav>
-<header><h1>IPL XPERT</h1><p>Pick two teams and a venue, and get a balanced Playing XI for IPL 2027.</p><a class="btn" href="#predictor">Build my XI</a></header>
-<main><h2 id="predictor">Predictor</h2>
+<nav><b>🏏 IPL <span style="color:#b6ff3b">XPERT</span></b><span><a href="#predictor">Playing XI</a><a href="#analytics">Analytics</a><a href="#compare">Compare</a><a href="#teams">Teams</a><a href="#stadiums">Stadiums</a><a href="#how">How it works</a></span></nav>
+<header><p class="tag">DATA-DRIVEN CRICKET ANALYTICS</p><h1>BUILD YOUR <em>PERFECT</em> PLAYING XI.</h1><p>Every pitch. Every player. The perfect XI.</p><a class="btn" href="#predictor">Build my Playing XI</a><a class="btn alt" href="#teams">Explore teams</a><div class="nums" id="nums"></div></header>
+<main><h2 id="predictor">Match configuration</h2><div class="vs" id="vs"></div><div class="pitches" id="pc"></div>
 <div class="bar">
 <label>Team 1<select id="a"></select></label><label>Team 2<select id="b"></select></label>
 <label>Venue (team’s home)<select id="v"></select></label>
@@ -59,6 +73,8 @@ header h1{animation:rise .8s backwards}header p{animation:rise .8s .2s backwards
 <label>Venue record effect: <span id="vwv"></span><input type="range" id="vw" max="100" value="30"></label></div>
 <p id="note"></p>
 <div class="grid" id="out"></div>
+<h2 id="analytics">Analytics</h2><div class="cards" id="an"></div>
+<h2 id="compare">Compare players</h2><div class="bar"><select id="c1" aria-label="First player"></select><select id="c2" aria-label="Second player"></select></div><div id="cm"></div><dialog id="dl"></dialog>
 <h2 id="teams">Teams</h2><p>Tap a team to put it in the predictor.</p><div class="cards" id="tm"></div>
 <h2 id="stadiums">Stadiums</h2><div class="cards" id="st"></div>
 <h2 id="how">How it works</h2><div class="cards"><div class="c"><b>1. Rate</b>Career and recent IPL numbers become a score out of 100.</div><div class="c"><b>2. Adjust</b>Venue record and pitch type move the score.</div><div class="c"><b>3. Balance</b>Keeper, death bowlers, finisher and the 4-overseas limit are applied.</div></div>
@@ -136,6 +152,29 @@ $("tm").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("a").value
 draw();
 if(window.IntersectionObserver){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}));
 document.querySelectorAll(".c").forEach(c=>{c.classList.add("rv");io.observe(c)})}
+</script>
+<script>
+const all=Object.values(S).flat(),avg=a=>a.length?Math.round(a.reduce((s,p)=>s+rating(p),0)/a.length):0;
+$("nums").innerHTML=[[Object.keys(S).length,"IPL teams"],[all.length,"Players listed"],[Object.keys(V).length,"Home stadiums"]].map(([n,l])=>`<div><b data-n="${n}">0</b>${l}</div>`).join("");
+document.querySelectorAll("[data-n]").forEach(e=>{let s;const step=t=>{s??=t;const k=Math.min(1,(t-s)/1200);e.textContent=Math.round(k*e.dataset.n);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+$("pc").innerHTML=[["flat","Flat batting"],["turn","Turning / slow"],["green","Green / bouncy"]].map(([k,l])=>`<button data-k="${k}">${l}</button>`).join("");
+$("pc").onclick=e=>{const k=e.target.dataset.k;if(k){$("pt").value=k;draw()}};
+let last="";
+function compare(){const[x,y]=["c1","c2"].map(i=>all.find(p=>p.n==$(i).value));if(!x||!y)return;
+ const get=p=>{const[r=0,b=0,o=0,bb=0,c=0,w=0]=D[p.n]?.c||[];return[rating(p),o?r/o:null,b?100*r/b:null,r,w,bb?6*c/bb:null]};
+ const A=get(x),B=get(y);
+ $("cm").innerHTML=["Rating","Bat avg","Strike rate","Runs","Wickets","Economy"].map((l,i)=>{const m=Math.max(A[i],B[i])||1,t=v=>v==null?"–":+v.toFixed(1),w=v=>100*(v||0)/m;return`<div class="m"><b>${t(A[i])}</b><div class="bg l"><i style="width:${w(A[i])}%"></i></div><span>${l}${i==5?" (lower is better)":""}</span><div class="bg"><i style="width:${w(B[i])}%"></i></div><b>${t(B[i])}</b></div>`}).join("")}
+function extra(){const ts=[$("a").value,$("b").value],k=$("pt").value,h=$("v").value;
+ $("vs").innerHTML=ts.map(t=>`<div class="c" style="--c:${COL[t]}"><b>${t}</b>${V[t][0]}</div>`).join("<b>VS</b>");
+ [...$("pc").children].forEach(b=>b.classList.toggle("on",b.dataset.k==k));
+ $("an").innerHTML=`<div class="c" style="--c:#b6ff3b"><div class="strip" style="background:${{flat:"#d5b77c",turn:"#a9713f",green:"#7d9b4e"}[k]}"></div><b>${V[h][0]}</b>${AV[h]?"Avg 1st innings "+AV[h][0]:""}</div>`+ts.map(t=>{const x=pick(t).xi;return`<div class="c" style="--c:${COL[t]}"><b>${t}</b>${[["Batting",avg(x.filter(p=>"KBA".includes(p.r)))],["Bowling",avg(x.filter(p=>"PSA".includes(p.r)))]].map(([l,v])=>`${l} ${v}<div class="bg"><i style="width:${v}%"></i></div>`).join("")}Pace ${x.filter(p=>p.r=="P").length} · Spin ${x.filter(p=>p.r=="S").length} · All-round ${x.filter(p=>p.r=="A").length}</div>`}).join("");
+ if(last!=ts.join()){last=ts.join();const o=ts.flatMap(t=>S[t].map(p=>`<option>${p.n}</option>`));$("c1").innerHTML=$("c2").innerHTML=o.join("");$("c2").value=S[ts[1]][0].n}
+ compare()}
+$("c1").onchange=$("c2").onchange=compare;
+new MutationObserver(extra).observe($("out"),{childList:true});extra();
+$("out").addEventListener("click",e=>{const c=e.target.closest(".p");if(!c)return;const n=c.querySelector("span").firstChild.textContent.replace(" ✈",""),q=all.find(p=>p.n==n);
+ $("dl").innerHTML=`<h2>${n}</h2><p>Rating ${rating(q)}</p><p>${stats(q)}</p><p>${phases(q)}</p><form method="dialog"><button class="btn">Close</button></form>`;$("dl").showModal()});
+if(window.IntersectionObserver){const s=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash=="#"+e.target.id))}),{rootMargin:"0px 0px -70% 0px"});document.querySelectorAll("main h2[id]").forEach(h=>s.observe(h))}
 </script>
 
 </html>
